@@ -250,11 +250,39 @@ const p6 = new Product('Macbook Pro', 1024, 24, 25000, 35, 'Notebook');
 const estoque = [ p1, p2, p3, p4, p5, p6];
 console.log(estoque);
 
+//A)
 console.log(
   estoque.reduce((soma, product) => soma + product.price * product.qty, 0)
   .toFixed(2)
 );
 
-console.log(estoque.toSorted((a, b) => a - b)); //crescente
-console.log(estoque.toSorted((a, b) => b - a)); //Decrescente
+
+//B)
+console.log(
+  estoque.toSorted((a, b) => a.name.localeCompare(b.name))
+);
+
+console.log(
+  estoque.toSorted((a, b) => b.name.localeCompare(a.name))
+);
+
+
+//C)
+console.log(
+  estoque.toSorted((a, b) => a.price - b.price)
+);
+console.log(
+  estoque.toSorted((a, b) => b.price - a.price)
+);
+
+
+//D)
+console.log(
+  estoque.filter(product => product.category === 'Notebook')
+);
+
+
+
+
+
 
